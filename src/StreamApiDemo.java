@@ -1,26 +1,27 @@
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 
 public class StreamApiDemo {
 
     public static void main(String[] args) {
 
-        System.out.println("Java 8 Stream API - UC 2.6");
+        System.out.println("Java 8 Stream API - UC 2.7");
 
         List<Integer> numbers =
-                Arrays.asList(2, 4, 6, 8, 10);
+                Arrays.asList(1, 2, 3, 4, 5);
 
-        Optional<Integer> min =
+        int sum =
                 numbers.stream()
-                        .min(Comparator.naturalOrder());
+                        .mapToInt(Integer::intValue)
+                        .sum();
 
-        Optional<Integer> max =
+        double average =
                 numbers.stream()
-                        .max(Comparator.naturalOrder());
+                        .mapToInt(Integer::intValue)
+                        .average()
+                        .orElse(0);
 
-        min.ifPresent(m -> System.out.println("Min: " + m));
-        max.ifPresent(m -> System.out.println("Max: " + m));
+        System.out.println("Sum: " + sum);
+        System.out.println("Average: " + average);
     }
 }
