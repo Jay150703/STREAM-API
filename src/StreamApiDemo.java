@@ -1,24 +1,21 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class StreamApiDemo {
 
     public static void main(String[] args) {
 
-        System.out.println("Java 8 Stream API - UC 2.8");
+        System.out.println("Java 8 Stream API - UC 2.9");
 
         List<Integer> numbers =
-                Arrays.asList(2, 4, 6, 7);
+                Arrays.asList(5, 3, 1, 4, 2);
 
-        boolean allEven =
+        List<Integer> sorted =
                 numbers.stream()
-                        .allMatch(n -> n % 2 == 0);
+                        .sorted()
+                        .collect(Collectors.toList());
 
-        boolean anyEven =
-                numbers.stream()
-                        .anyMatch(n -> n % 2 == 0);
-
-        System.out.println("All Even: " + allEven);
-        System.out.println("Any Even: " + anyEven);
+        System.out.println(sorted);
     }
 }
