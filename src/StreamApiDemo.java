@@ -6,16 +6,16 @@ public class StreamApiDemo {
 
     public static void main(String[] args) {
 
-        System.out.println("Java 8 Stream API - UC 2.3");
+        System.out.println("Java 8 Stream API - UC 2.4");
 
         List<Integer> numbers =
-                Arrays.asList(1, 2, 3, 4, 5);
+                Arrays.asList(1, 2, 3, 4, 5, 6);
 
-        List<Integer> doubled =
+        List<Integer> evens =
                 numbers.stream()
-                        .map(n -> n * 2)
+                        .filter(n -> n % 2 == 0)
                         .collect(Collectors.toList());
 
-        System.out.println(doubled);
+        System.out.println(evens);
     }
 }
