@@ -5,23 +5,20 @@ public class StreamApiDemo {
 
     public static void main(String[] args) {
 
-        System.out.println("Java 8 Stream API - UC 2.7");
+        System.out.println("Java 8 Stream API - UC 2.8");
 
         List<Integer> numbers =
-                Arrays.asList(1, 2, 3, 4, 5);
+                Arrays.asList(2, 4, 6, 7);
 
-        int sum =
+        boolean allEven =
                 numbers.stream()
-                        .mapToInt(Integer::intValue)
-                        .sum();
+                        .allMatch(n -> n % 2 == 0);
 
-        double average =
+        boolean anyEven =
                 numbers.stream()
-                        .mapToInt(Integer::intValue)
-                        .average()
-                        .orElse(0);
+                        .anyMatch(n -> n % 2 == 0);
 
-        System.out.println("Sum: " + sum);
-        System.out.println("Average: " + average);
+        System.out.println("All Even: " + allEven);
+        System.out.println("Any Even: " + anyEven);
     }
 }
